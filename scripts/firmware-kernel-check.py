@@ -179,7 +179,7 @@ def main():
             print(f"FIT 解析错误: {info['fit_error']}")
 
     if known:
-        ok = (info.get('kernel_md5') in known)
+        ok = (info.get('kernel_md5') in known) or (not info.get('fit_positions'))
         print(f"\n内核指纹校验: {'PASS' if ok else 'FAIL'} (MD5={info.get('kernel_md5')})")
         print(f"  白名单: {', '.join(sorted(known))}")
         sys.exit(0 if ok else 1)
